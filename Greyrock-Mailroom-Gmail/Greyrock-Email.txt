@@ -1,0 +1,54 @@
+﻿GREYROCK SYSTEMS  /  MAILROOM
+Job notes and invoicing
+
+SUBJECT
+
+From job notes to a draft invoice at {{company}}
+
+MESSAGE
+
+Hi {{company}} team,
+
+I’m Dakota Jones, founder of Greyrock Systems. I help contractors turn completed job sheets into draft invoices without retyping the same details.
+
+For example, a technician logs two hours and one replacement part. Greyrock can apply your rates, flag a missing part price and leave the invoice for your office to approve.
+
+Would you like a two-minute demo using sample job data?
+
+Dakota Jones
+Greyrock Systems
+
+
+────────────────────────────────────────────
+SENDER NOTES  /  Keep these out of the email
+
+1. Ask first
+A published address does not establish permission. When speaking with
+a business, you can ask, “I’m Dakota with Greyrock Systems. I help
+contractors turn job sheets into draft invoices. Would it be helpful
+if I emailed a short example? Which address should I use?”
+
+2. Record the answer
+Open Greyrock-100-Prospects.csv in a spreadsheet. Confirm the email
+address, enter yes in the consent column only for those who agreed,
+and record the date and scope in permission_notes. Leave other rows
+blank. Keep any opt-outs in Mailroom’s Exclusions list.
+
+3. Import into Mailroom
+Save as a UTF-8 CSV. Mailroom excludes rows without a yes. If all
+are blank, it reports “No usable contacts.” Import after at least
+one business requests the email. The area is a market served or an
+office location. Each source_url points to the business website.
+
+4. Personalize and review
+Paste the subject and message into their fields in Mailroom.
+Mailroom automatically replaces {{company}}. Review the preview.
+For a single recipient, you can replace the paragraph starting
+“For example” with that company’s personalized_line in the CSV.
+That column is a writing suggestion and cannot be merged automatically.
+Keep the commercial message option on, add a valid business mailing
+address and check the automatically added opt-out footer.
+Send a test to yourself before sending a requested message.
+
+Gmail policy
+https://support.google.com/mail/answer/16734397?hl=en

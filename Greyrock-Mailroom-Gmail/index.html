@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mailroom · Personal Gmail</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none"><rect x="1" y="1" width="38" height="38" rx="11" fill="#364bea"/><path d="M9 14l11 8 11-8M9 20l11 8 11-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Mailroom <small>PERSONAL GMAIL</small></div></div>
+<nav><button class="nav sel" data-tab="studio">Campaign</button><button class="nav" data-tab="history">History <span id="jobnum"></span></button></nav>
+<button class="quiet" id="setup"><i id="dot"></i> Gmail settings</button></div></header>
+<main>
+<div id="warning" role="alert" hidden></div>
+<section id="studio">
+<div class="title"><div><h1>New campaign</h1><p>Send up to 100 individual messages from your personal Gmail account.</p></div><button id="sample" class="quiet">Try 100 sample contacts</button></div>
+<div class="steps"><button class="stage chosen" data-stage="audience"><b>1</b> Contacts</button><span></span><button class="stage" data-stage="compose"><b>2</b> Message</button><span></span><button class="stage" data-stage="review"><b>3</b> Review &amp; send</button></div>
+<section id="audience" class="step">
+<div class="card" id="importer"><div class="head"><h2>Import contacts</h2><a href="/contacts.csv">Download CSV template ↓</a></div>
+<div class="columns"><label id="drop" class="drop"><input id="upload" type="file" accept=".csv,.txt,.tsv" hidden><svg width="45" height="45" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M10 18V7a2 2 0 0 1 2-2h10l8 8v5M22 5v8h8M6 25v7a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-7M20 29V17m-5 5 5-5 5 5"/></svg><strong>Drop a CSV or choose a file</strong><span>CSV, TSV or TXT · Select up to 100 recipients</span></label>
+<div class="stack"><label for="paste">Or paste emails or spreadsheet rows</label><textarea id="paste" rows="5" placeholder="email,company,first_name&#10;alex@example.com,North Coast Electric,Alex&#10;sara@example.org,Blue Mesa Plumbing,Sara"></textarea><div><button id="load">Import contacts →</button></div></div></div>
+<div class="note"><strong>How names are filled in</strong><p>The company column takes priority. If it’s blank, Mailroom checks for a matching business domain, then suggests a name from the address. Review the spelling before sending. Personal email accounts need an explicit company name.</p></div></div>
+<div id="list" hidden>
+<div class="stats" id="stats"></div>
+<div class="card flush"><div class="head pad"><div><h2>Contact list</h2><p id="counts"></p></div><div class="actions"><button class="quiet" id="listdownload">Export list ↓</button><button class="quiet" id="replace">Replace list</button><button data-stage="compose">Write message →</button></div></div>
+<div class="actions pad filters"><input id="search" placeholder="Search company or email" aria-label="Filter contacts"><select id="filter" aria-label="Name source"><option>All contacts</option><option>Suggested</option><option>Missing</option><option>CSV</option><option>Matched</option><option>Edited</option><option>Skipped</option></select><button id="apply" class="quiet" title="Use edited names for all contacts at the same business domain">Apply edits by domain</button></div>
+<div class="scroll"><table><thead><tr><th><input type="checkbox" aria-label="Select or unselect all" id="selectAll" title="Select or unselect all"></th><th>Email</th><th>Company</th><th>First name</th><th>Source</th></tr></thead><tbody id="contacts"></tbody></table></div>
+<div class="head pad"><button class="quiet" id="back">← Previous</button><p id="page"></p><button class="quiet" id="next">Next →</button></div></div></div>
+</section>
+<section id="compose" class="step" hidden>
+<div class="columns"><div class="card stack"><div class="head"><h2>Compose</h2><button class="quiet mini" id="save">Save draft</button></div>
+<label>Subject line<input id="subject" maxlength="200"></label>
+<div class="head"><label for="body">Message</label><div class="actions"><button class="chip" data-insert="{{company}}">+ Company</button><button class="chip" data-insert="{{first_name}}">+ First name</button></div></div>
+<textarea id="body" rows="14" maxlength="30000"></textarea><p>Use <code>{{company}}</code> and <code>{{first_name}}</code> in either field. A missing first name becomes “there”.</p>
+<div class="head"><button data-stage="audience" class="quiet">← Contacts</button><button data-stage="review">Review campaign →</button></div></div>
+<div class="card preview stack"><div class="head"><h2>Personalized preview</h2><span class="badge">Preview</span></div>
+<select aria-label="Preview recipient" id="pick"></select><div id="preview"></div></div></div>
+</section>
+<section id="review" class="step" hidden>
+<div class="columns"><div class="card stack"><h2>Review campaign</h2><div id="summary"></div>
+<p>Live sending skips example addresses, blocked recipients, missing required names and repeat messages. Check the final count before confirming.</p><div class="actions"><button data-stage="compose" class="quiet">← Edit message</button><button class="quiet" id="configure">Gmail settings</button></div>
+<div class="rule"></div><h3>Choose a run</h3><button class="quiet run" data-kind="demo">Simulate locally · No email sent</button><button class="quiet run" data-kind="test">Send one test to my sender address</button><button class="run" data-kind="live">Review live send →</button>
+<p>Testing sends one real message to yourself. Check the wording and company name in Gmail. Inbox placement for other recipients can vary.</p></div>
+<div class="card stack"><h2>Message sample</h2><div id="lastpreview"></div><p id="namewarn"></p></div></div></section>
+</section>
+<section id="history" hidden>
+<div class="title"><div><h1>Campaign history</h1><p>Accepted means Gmail took the message. Check your inbox for bounces and unsubscribe requests.</p></div><button class="quiet" id="blockopen">Exclusions <span id="blocknum"></span></button></div><div id="jobs" class="stack"></div>
+</section>
+<footer><span>Greyrock Mailroom &nbsp; / &nbsp; Local workspace</span><a href="https://mail.google.com/mail/u/0/#sent" target="_blank" rel="noreferrer">Gmail Sent →</a></footer>
+</main>
+<dialog id="settings"><div class="head"><h2>Gmail settings</h2><button class="quiet mini close">Close</button></div>
+<p>Use the Gmail account you own. Your regular Google password is never needed.</p>
+<div class="stack">
+<div class="columns"><label>Your display name<input id="name" maxlength="100"></label><label>Your Gmail address<input type="email" autocomplete="off" id="sender" placeholder="you@gmail.com"></label></div>
+<label>Google app password<input id="key" type="password" autocomplete="new-password" placeholder="16 characters from Google"></label>
+<div class="actions links"><a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noreferrer">Enable 2-Step Verification →</a><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">Create app password →</a></div>
+<div class="head"><button id="verify" class="quiet mini">Check Gmail sign-in</button><span class="badge" id="connection">Unchecked</span></div>
+<p>The app password stays in memory while in use. Clear it here when finished. Sign-in checks do not send emails.</p>
+<div class="rule"></div>
+<label class="check"><input type="checkbox" id="commercial" checked> This campaign promotes a business, product or service.</label>
+<div id="businessInfo"><label>Valid business mailing address<input id="address" placeholder="Postal address, city, state, ZIP, country"></label>
+<p>Marketing messages include your mailing address and instructions to opt out by reply. Add those requests to History → Exclusions.</p></div>
+<div class="head"><button class="quiet" id="forget">Clear app password</button><button id="saveSettings">Save settings</button></div></div></dialog>
+<dialog id="confirm"><div class="head"><h2 id="confirmtitle"></h2><button class="quiet mini close">Cancel</button></div><div class="stack"><div id="final"></div><div id="livebox" hidden><label class="check"><input id="consent" type="checkbox"> These recipients expect this message. I have permission for any marketing email and have reviewed the company names and sender details.</label><label id="phraseLabel" for="phrase"></label><input id="phrase" autocomplete="off" spellcheck="false"></div><button id="go">Start</button></div></dialog>
+<dialog id="blocks"><div class="head"><h2>Local exclusions</h2><button class="quiet mini close">Close</button></div><div class="stack"><p>Paste opt-outs and bounced addresses to exclude on this computer. Check reply requests in Gmail. Mailroom does not read your inbox.</p><textarea id="blocked" rows="6" placeholder="One address per line"></textarea><button id="block">Add exclusions</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

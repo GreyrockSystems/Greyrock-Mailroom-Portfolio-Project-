@@ -1,0 +1,133 @@
+﻿GREYROCK MAILROOM  |  PERSONAL GMAIL EDITION 1.1
+
+This free Windows utility sends one separate message per recipient through
+your own Gmail account. It uses standard Python and Gmail SMTP over TLS.
+No SendGrid login, paid plan, domain purchase or developer API key is needed.
+Mailroom allows 100 recipients per campaign. Google's own account restrictions
+still apply. No app can guarantee placement in a recipient's inbox.
+
+START IN DEMO MODE
+
+1. Extract the entire ZIP to a folder you can write to.
+2. Double-click Start.bat. Python 3.11 to 3.14 is recommended.
+   If needed, install Python for Windows from https://www.python.org/downloads/windows/
+   with the launcher enabled. No extra packages are required.
+3. Keep the launcher open. Your browser opens automatically. If needed, use
+   the private link in the launcher window. Never share that link.
+4. Select Try 100 sample contacts, then Message. Switch the preview recipient.
+   On Review & send choose Simulate locally. The demo stays on this computer.
+5. See results in History. The sample addresses are blocked from live campaigns.
+
+CONNECT YOUR PERSONAL GMAIL
+
+1. Sign in to the Google Account you want to send from.
+   Enable 2-Step Verification at
+   https://myaccount.google.com/signinoptions/two-step-verification
+2. Go to https://myaccount.google.com/apppasswords
+   Create an app password named Greyrock Mailroom. Google may ask you to sign
+   in again. Copy the 16-character code. Spaces between groups are fine.
+3. In the app open Gmail settings. Enter your display name, personal @gmail.com
+   address and the Google-generated app password. Never enter your regular
+   Google password. Never paste an app password in chat or a spreadsheet.
+4. Select Check Gmail sign-in. This tests authentication without sending.
+   Select Save settings. The app does not write your app password to disk.
+   Decline any browser prompt to store it. After a restart, re-enter the code.
+5. When finished, clear the app password and close the launcher with Ctrl+C.
+   If you stop using this software, revoke that app password in your Google
+   Account. A change of your Google password may also revoke app passwords.
+
+If the App Passwords page is unavailable, confirm you are in your own account
+and have completed 2-Step Verification. Google may disable this option for
+some accounts, including Advanced Protection or security-key-only setups.
+This edition requires an eligible account. Do not turn off account protections.
+Help is available at https://support.google.com/mail/answer/185833
+
+PERSONALIZE YOUR MESSAGE
+
+• Import a UTF-8 CSV or paste one email address per line. The included
+  contacts.csv shows the layout. For example,
+
+  email,company,first_name,consent
+  alex@example.com,North Coast Electric,Alex,yes
+
+• Use {{company}} in the subject, body or both. Use {{first_name}} in a
+  greeting such as Hi {{first_name}}, which becomes Hi there, when blank.
+• Company names in the input file take priority. Mailroom can match another
+  row on the same business domain. Otherwise, the name is a best guess based
+  on the domain. For instance, canyonplumbing.com suggests Canyon Plumbing.
+  Review Suggested and Missing rows. Check spelling before sending. Gmail and
+  other common personal addresses need an explicit company name.
+• Correct a suggestion and click Apply edits by domain to update matching
+  suggestions in this list. Select Export list to save your corrected names.
+  Exported contacts do not include consent records. Keep the originals.
+• Only email is required for a basic list. If a consent column is present,
+  blank, negative or unrecognized values are excluded. Use yes where you have
+  permission. An unsubscribed column also supports yes to exclude a contact.
+• You can import up to 2,500 rows for editing, then select up to 100 for one
+  campaign. Use the checkbox in the table header to deselect all rows and
+  then check the recipients you want. There is no automatic overflow campaign.
+• Save draft keeps sender information and message text. The contact editor
+  clears on reload, so export edited names before closing or refreshing.
+
+BEFORE SENDING
+
+Use this sender for expected email. Gmail prohibits unsolicited commercial email.
+Public business listings alone do not establish permission. Never use purchased
+or scraped prospect lists. Use truthful subjects, a recognizable sender and
+a clear message that the recipient asked to receive.
+
+For commercial messages leave the marketing checkbox on and provide a valid
+business postal address. This address appears in each recipient's email.
+Mailroom adds an advertising disclosure and an opt-out by reply. Monitor Gmail
+for requests and record them promptly in History → Exclusions. The program
+does not read your Gmail inbox. The exclusions list is local to this edition.
+Carry over prior opt-outs from other tools before sending your first campaign.
+Follow applicable rules where you and your recipients are located.
+
+On Review & send, send one test to your own Gmail address first. Verify the
+message and company name. A test in your own mailbox checks formatting, not
+other recipients' filtering. For a more representative check, ask a willing
+contact at another mail service to confirm where a small test arrived.
+
+Select Review live send to check the final count. Check the permission box and
+type the requested confirmation, such as SEND 15. Only then start the send.
+Keep Mailroom open and the computer awake. Each message is plain text, with a
+single recipient and no tracking pixel. Pause stops before the next message.
+Stop if you receive account warnings, repeated bounces or complaints.
+
+HISTORY AND RECOVERY
+
+Accepted means Gmail accepted the message for processing. It does not confirm
+delivery or inbox placement. Review Gmail Sent and incoming delivery notices.
+Declined pauses the campaign. Resolve any sign-in or account limit problem
+before resuming. Rejected and Uncertain rows are excluded from automatic
+retries. Check the CSV report and Gmail before intervening. A pending campaign
+can resume with the original sender, app password and confirmation. Cancel
+pending to stop unsent mail. Already accepted messages cannot be recalled here.
+
+The local report and duplicate protection use the database in
+%USERPROFILE%\.greyrock_mailroom_gmail\mailroom.db
+This contains personal data, including addresses and message content. Keep it
+private. Back it up with the launcher closed. Avoid sharing your workspace or
+exports. The desktop service listens only on 127.0.0.1 port 8767.
+
+Manual launch from the extracted folder
+    py -3 mailroom.py
+Run offline tests from that folder
+    py -3 -m unittest -q
+
+The Windows launcher and a real Gmail account are not part of the automated
+tests. The offline browser workflow and a loopback SMTP server were tested
+on Linux. Use the included sign-in check and test message for your own account.
+
+REFERENCES
+
+https://support.google.com/mail/answer/185833
+https://developers.google.com/workspace/gmail/imap/imap-smtp
+https://support.google.com/mail/answer/81126
+https://support.google.com/mail/answer/16734397
+https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+
+The unmodified public_suffix_list.dat from publicsuffixlist 1.1.2.20261220
+is distributed under Mozilla Public License 2.0. See the data file header,
+https://publicsuffix.org/ and https://mozilla.org/MPL/2.0/ for details.
